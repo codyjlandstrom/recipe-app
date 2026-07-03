@@ -1,11 +1,14 @@
-name: recipe-app
-image: okteto/python:3
-command: bash
-sync:
-- .:/usr/src/app
-forward:
-- 8080:8080
-reverse:
-- 9000:9000
-volumes:
-- /root/.cache/pip
+build:
+  recipe-app:
+    context: .
+
+deploy:
+  - helm upgrade --install recipe-app chart --set image=${OKTETO_BUILD_RECIPE_APP_IMAGE}
+
+dev:
+  recipe-app:
+    command: bash
+    sync:
+      - .:/app
+    forward:
+      - 8080:8080
